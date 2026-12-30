@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Assinatura do APK — NUNCA commitar chave nem senhas (ver ASSINATURA.md)
+keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# Saídas de build
+*.apk
+*.aab
