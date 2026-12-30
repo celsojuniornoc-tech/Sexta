@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Sexta-Feira</string>
+    <string name="iniciando">Iniciando…</string>
+    <string name="servico_iniciado">Serviço em execução — pode apagar a tela.</string>
+    <string name="permissoes_necessarias">Preciso de permissão de microfone (e notificações) para funcionar.</string>
+
+    <string name="escolher_voz">Escolher voz</string>
+    <string name="titulo_escolha_de_voz">Escolha a voz da Sexta-Feira</string>
+    <string name="verificando_voz">Verificando voz em português…</string>
+    <string name="aviso_voz_ok">Usando a voz em português instalada no aparelho.</string>
+    <string name="aviso_sem_voz_ptbr">Não encontrei um pacote de voz em português instalado. Toque numa prévia para tentar baixar automaticamente, ou instale manualmente em Configurações → Sistema → Idiomas → Conversão de texto em voz (precisa de internet na primeira vez).</string>
+    <string name="perfil_elegante_nome">Elegante</string>
+    <string name="perfil_elegante_frase">“Sim, chefe. Estou à sua disposição.”</string>
+    <string name="perfil_aveludada_nome">Aveludada</string>
+    <string name="perfil_aveludada_frase">“Sim, chefe... diga o que precisa. Estou ouvindo.”</string>
+    <string name="perfil_executiva_nome">Executiva</string>
+    <string name="perfil_executiva_frase">“Sim, chefe. Comando recebido. Executando.”</string>
+    <string name="ouvir_previa">▶ Ouvir prévia</string>
+    <string name="label_velocidade">Velocidade</string>
+    <string name="label_volume">Volume</string>
+    <string name="confirmar_voz">Confirmar voz</string>
+    <string name="voz_salva">Voz salva.</string>
+    <string name="descricao_acessibilidade">Permite que a Sexta-Feira execute ações básicas como voltar, ir para a tela inicial e abrir os apps recentes, quando você pedir por voz.</string>
+    <string name="minha_agenda">Minha Agenda</string>
+    <string name="titulo_minha_agenda">Minha Agenda</string>
+    <string name="dica_minha_agenda">Toque e segure um apelido para remover.</string>
+    <string name="adicionar_apelido">Adicionar apelido</string>
+</resources>
