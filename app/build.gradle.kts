@@ -1,2 +1,12 @@
-fix: corrigir leitura das propriedades do keystore no Gradle
-Corrige os erros de compilação Kotlin DSL no app/build.gradle.kts, adicionando a importação de java.util.Properties e corrigindo a chamada do método load().
+
+import java.util.Properties
+val arquivoKeystore = rootProject.file("keystore.properties")
+val propsKeystore = Properties()
+
+if (arquivoKeystore.exists()) {
+    arquivoKeystore.inputStream().use { input ->
+        propsKeystore.load(input)
+    }
+}
+
+fix: corrigir carregamento das propriedades do keystore
