@@ -8,5 +8,3 @@ if (arquivoKeystore.exists()) {
         propsKeystore.load(input)
     }
 }
-
-fix: corrigir carregamento das propriedades do keystore
