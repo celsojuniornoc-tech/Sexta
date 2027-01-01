@@ -5,37 +5,25 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <!-- Permissão granular introduzida depois do Android 13 (alvo deste
-         projeto); declarada aqui por compatibilidade futura. -->
+    <!-- Permissão granular para versões mais novas do Android. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <!-- Normal, concedida na instalação — só evita uma tela extra de
-         confirmação do ACTION_SET_ALARM; o app de despertador continua
-         no controle (ver AlarmCreator). -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-    <!-- Perigosa, pedida em tempo de execução em MinhaAgendaActivity. Sem
-         ela, CallManager cai para ACTION_DIAL (abre o discador em vez de
-         ligar direto) — ver Módulo 5. -->
+    <!-- Pedida em MinhaAgendaActivity; sem ela, CallManager abre o discador. -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
-    <!-- Desde o Android 10, um serviço em segundo plano não pode abrir
-         telas (outros apps, discador, despertador) livremente. "Exibir
-         sobre outros apps" é uma das exceções oficiais; não é concedida
-         automaticamente — o usuário habilita em Configurações → Apps →
-         Sexta-Feira. Achado da revisão do Módulo 7, NÃO verificado no
-         aparelho real; ver README. -->
+    <!-- "Exibir sobre outros apps": permite ao serviço abrir telas em segundo
+         plano. O usuário habilita nas Configurações. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- Sem isto, a partir do Android 11 o app não enxerga outros apps
-         instalados (package visibility). Pedimos só a visibilidade de
-         apps com tela própria (launcher) — não a permissão ampla
-         QUERY_ALL_PACKAGES, que daria acesso a bem mais do que o
-         necessário para "abrir um app por voz". -->
+    <!-- Visibilidade de outros apps (Android 11+), sem QUERY_ALL_PACKAGES. -->
     <queries>
+        <!-- Sem isto, a voz da assistente (TextToSpeech) pode não iniciar. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <!-- Módulo 6: resolver links https e a pesquisa na web (navegador,
-             YouTube Music, WhatsApp, Facebook). -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
@@ -48,9 +36,6 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.APP_BROWSER" />
         </intent>
-        <!-- Apps com integração dedicada. Todos têm tela de launcher (já
-             visíveis pela regra acima); listados de forma explícita para a
-             visibilidade não depender de uma regra só. -->
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
         <package android:name="com.facebook.katana" />
@@ -60,6 +45,7 @@
     </queries>
 
     <application
+        android:name=".SextaFeiraApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -98,13 +84,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- VolumeTriggerReceiver (4 toques no volume) é registrado em
-             tempo de execução pelo serviço, não aqui — ver Módulo 1. -->
-
-        <!-- Precisa ser habilitado manualmente em Configurações → Apps →
-             Acesso especial de apps → Acesso a notificações. Sem isso,
-             MediaControlManager simplesmente reporta que não há acesso —
-             não tenta contornar. -->
+        <!-- Habilitado manualmente em Acesso a notificações. -->
         <service
             android:name=".media.MediaNotificationListenerService"
             android:exported="true"
@@ -114,10 +94,7 @@
             </intent-filter>
         </service>
 
-        <!-- Precisa ser habilitado manualmente em Configurações →
-             Acessibilidade → Sexta-Feira, com o aviso padrão do Android
-             sobre o alcance desse tipo de serviço. Só usa ações globais
-             (ver AssistantAccessibilityService). -->
+        <!-- Habilitado manualmente em Acessibilidade. -->
         <service
             android:name=".accessibility.AssistantAccessibilityService"
             android:exported="true"
